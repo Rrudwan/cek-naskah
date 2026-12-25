@@ -68,12 +68,6 @@ function updatePriceEstimate() {
 serviceSelect.addEventListener("change", updatePriceEstimate);
 speedSelect.addEventListener("change", updatePriceEstimate);
 similarityTypeSelect.addEventListener("change", updatePriceEstimate);
-document.querySelectorAll(".choose-service").forEach(link => {
-  link.addEventListener("click", () => {
-    serviceSelect.value = link.dataset.service;
-    updatePriceEstimate();
-  });
-});
 updatePriceEstimate();
 
 document.getElementById("year").textContent = new Date().getFullYear();
