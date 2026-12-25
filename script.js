@@ -21,16 +21,43 @@ document.querySelectorAll(".choose-service").forEach(link => {
 
 const serviceSelect = document.getElementById("serviceSelect");
 const speedSelect = document.getElementById("speedSelect");
+const similarityTypeSelect = document.getElementById("similarityTypeSelect");
+const similarityTypeField = document.getElementById("similarityTypeField");
+const combinationNote = document.getElementById("combinationNote");
 const estimatedPrice = document.getElementById("estimatedPrice");
+const priceExplanation = document.getElementById("priceExplanation");
 
 const prices = {
-  "Cek Plagiarisme": { Regular: 7000, Express: 10000 },
+  "Cek Plagiarisme": {
+    Classic: { Regular: 5000, Express: 8000 },
+    Enhanced: { Regular: 7000, Express: 10000 }
+  },
   "Cek AI Writing": { Regular: 10000, Express: 15000 },
-  "Paket Kombinasi": { Regular: 15000, Express: 20000 }
+  "Paket Kombinasi": {
+    Classic: { Regular: 12000, Express: 17000 },
+    Enhanced: { Regular: 14000, Express: 19000 }
+  }
 };
 
 function updatePriceEstimate() {
-  const amount = prices[serviceSelect.value][speedSelect.value];
+  const service = serviceSelect.value;
+  const speed = speedSelect.value;
+  const usesSimilarityType = service !== "Cek AI Writing";
+  similarityTypeField.hidden = !usesSimilarityType;
+  combinationNote.hidden = service !== "Paket Kombinasi";
+
+  let amount;
+  if (service === "Cek AI Writing") {
+    amount = prices[service][speed];
+    priceExplanation.textContent = "Laporan AI Writing; hasil bersifat indikatif dan bukan bukti pasti kepengarangan.";
+  } else {
+    const reportType = similarityTypeSelect.value;
+    amount = prices[service][reportType][speed];
+    priceExplanation.textContent = service === "Paket Kombinasi"
+      ? "Untuk satu naskah yang sama: pemeriksaan similarity dan AI Writing."
+      : "Pilih Classic atau Enhanced. Fitur laporan mengikuti data yang benar-benar tersedia dari mesin pemeriksaan.";
+  }
+
   estimatedPrice.textContent = new Intl.NumberFormat("id-ID", {
     style: "currency",
     currency: "IDR",
@@ -40,6 +67,13 @@ function updatePriceEstimate() {
 
 serviceSelect.addEventListener("change", updatePriceEstimate);
 speedSelect.addEventListener("change", updatePriceEstimate);
+similarityTypeSelect.addEventListener("change", updatePriceEstimate);
+document.querySelectorAll(".choose-service").forEach(link => {
+  link.addEventListener("click", () => {
+    serviceSelect.value = link.dataset.service;
+    updatePriceEstimate();
+  });
+});
 updatePriceEstimate();
 
 document.getElementById("year").textContent = new Date().getFullYear();
