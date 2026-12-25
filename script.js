@@ -1,5 +1,5 @@
-// Isi dengan nomor WhatsApp bisnis dalam format internasional tanpa tanda +.
-const WHATSAPP_NUMBER = ""; // Contoh: 6281234567890
+// Nomor WhatsApp bisnis akan ditambahkan menjelang peluncuran.
+const WHATSAPP_NUMBER = "";
 
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
@@ -15,19 +15,35 @@ mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () 
 document.querySelectorAll(".choose-service").forEach(link => {
   link.addEventListener("click", () => {
     document.getElementById("serviceSelect").value = link.dataset.service;
+    updatePriceEstimate();
   });
 });
+
+const serviceSelect = document.getElementById("serviceSelect");
+const speedSelect = document.getElementById("speedSelect");
+const estimatedPrice = document.getElementById("estimatedPrice");
+
+const prices = {
+  "Cek Plagiarisme": { Regular: 7000, Express: 10000 },
+  "Cek AI Writing": { Regular: 10000, Express: 15000 },
+  "Paket Kombinasi": { Regular: 15000, Express: 20000 }
+};
+
+function updatePriceEstimate() {
+  const amount = prices[serviceSelect.value][speedSelect.value];
+  estimatedPrice.textContent = new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0
+  }).format(amount);
+}
+
+serviceSelect.addEventListener("change", updatePriceEstimate);
+speedSelect.addEventListener("change", updatePriceEstimate);
+updatePriceEstimate();
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
 document.getElementById("orderButton").addEventListener("click", () => {
-  const service = document.getElementById("serviceSelect").value;
-  const speed = document.getElementById("speedSelect").value;
-  const name = document.getElementById("customerName").value.trim();
-  const message = `Halo CEK NASKAH, saya ingin bertanya/memesan layanan.%0A%0ALayanan: ${encodeURIComponent(service)}%0AKecepatan: ${encodeURIComponent(speed)}%0ANama: ${encodeURIComponent(name || "-")}%0A%0AMohon informasi ketentuan dokumen, estimasi waktu, dan proses pemesanan.`;
-  if (!WHATSAPP_NUMBER) {
-    alert("CEK NASKAH masih dalam tahap pengembangan dan belum menerima dokumen atau pembayaran. Silakan kunjungi kembali setelah sistem pemesanan resmi dibuka.");
-    return;
-  }
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank", "noopener");
+  alert("CEK NASKAH masih dalam tahap pengembangan dan belum menerima dokumen atau pembayaran. Estimasi harga ini masih bersifat sementara.");
 });
