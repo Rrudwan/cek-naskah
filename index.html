@@ -78,11 +78,11 @@
             <div class="service-icon icon-blue">⌕</div>
             <div class="service-label">01 / SIMILARITY</div>
             <h3>Cek Plagiarisme</h3>
-            <p>Meninjau kemiripan teks dan sumber yang cocok agar kamu dapat mengevaluasi kutipan serta referensi.</p>
+            <p>Meninjau kemiripan teks dan sumber yang cocok. Pilih laporan Classic atau Enhanced sesuai kebutuhan.</p>
             <div class="service-includes"><span>✓</span> Indikator kemiripan <span>✓</span> Sumber yang cocok <span>✓</span> Saran sitasi</div>
-            <div class="price-options">
-              <div><span>Regular</span><strong>Rp7.000</strong></div>
-              <div><span>Express</span><strong>Rp10.000</strong></div>
+            <div class="price-tier-list">
+              <div class="price-tier"><strong>Classic</strong><span>Regular Rp5.000</span><span>Express Rp8.000</span></div>
+              <div class="price-tier"><strong>Enhanced</strong><span>Regular Rp7.000</span><span>Express Rp10.000</span></div>
             </div>
             <a class="text-link choose-service" href="#pesan" data-service="Cek Plagiarisme">Pilih layanan <span>→</span></a>
           </article>
@@ -103,16 +103,16 @@
             <div class="service-icon icon-green">▣</div>
             <div class="service-label">03 / COMBINATION</div>
             <h3>Paket Kombinasi</h3>
-            <p>Dua pemeriksaan dalam satu pemesanan untuk mendapatkan gambaran yang lebih menyeluruh.</p>
+            <p>Dua pemeriksaan pada satu naskah yang sama: similarity dan AI Writing, dengan pilihan laporan Classic atau Enhanced.</p>
             <div class="service-includes"><span>✓</span> Cek plagiarisme <span>✓</span> Cek AI writing <span>✓</span> Dua ringkasan hasil</div>
-            <div class="price-options">
-              <div><span>Regular</span><strong>Rp15.000</strong></div>
-              <div><span>Express</span><strong>Rp20.000</strong></div>
+            <div class="price-tier-list">
+              <div class="price-tier"><strong>Classic + AI</strong><span>Regular Rp12.000</span><span>Express Rp17.000</span></div>
+              <div class="price-tier"><strong>Enhanced + AI</strong><span>Regular Rp14.000</span><span>Express Rp19.000</span></div>
             </div>
             <a class="text-link choose-service" href="#pesan" data-service="Paket Kombinasi">Pilih layanan <span>→</span></a>
           </article>
         </div>
-        <p class="price-note">Harga dan batas dokumen merupakan harga perkenalan yang dapat disesuaikan setelah kapasitas mesin, jumlah kata, serta waktu pemrosesan ditetapkan.</p>
+        <p class="price-note">Harga per naskah. Paket kombinasi mencakup pemeriksaan similarity dan AI Writing pada satu dokumen yang sama. Harga dan batas kata masih menunggu validasi biaya mesin serta waktu pemrosesan.</p>
       </div>
     </section>
 
@@ -169,9 +169,14 @@
         <div class="order-panel">
           <label for="serviceSelect">Pilih layanan</label>
           <select id="serviceSelect"><option value="Cek Plagiarisme">Cek Plagiarisme</option><option value="Cek AI Writing">Cek AI Writing</option><option value="Paket Kombinasi">Paket Kombinasi</option></select>
+          <div id="similarityTypeField" class="conditional-field">
+            <label for="similarityTypeSelect">Jenis laporan similarity</label>
+            <select id="similarityTypeSelect"><option value="Classic">Classic</option><option value="Enhanced">Enhanced</option></select>
+          </div>
+          <p id="combinationNote" class="field-note" hidden>Paket kombinasi memeriksa satu naskah yang sama menggunakan pemeriksaan similarity dan AI Writing.</p>
           <label for="speedSelect">Kecepatan layanan</label>
           <select id="speedSelect"><option value="Regular">Regular</option><option value="Express">Express</option></select>
-          <div class="price-estimate" aria-live="polite"><span>Estimasi harga</span><strong id="estimatedPrice">Rp7.000</strong><small>Harga perkenalan; batas kata dan ketentuan final akan diumumkan sebelum pemesanan dibuka.</small></div>
+          <div class="price-estimate" aria-live="polite"><span>Estimasi harga</span><strong id="estimatedPrice">Rp7.000</strong><small id="priceExplanation">Harga perkenalan; batas kata dan ketentuan final akan diumumkan sebelum pemesanan dibuka.</small></div>
           <label for="customerName">Nama (opsional)</label>
           <input id="customerName" type="text" placeholder="Nama kamu">
           <button class="button button-primary order-button" id="orderButton">Lanjutkan pemesanan <span>→</span></button>
