@@ -10,3 +10,7 @@
 .price-estimate strong{font:800 19px Manrope,sans-serif;color:#167f75}
 .price-estimate small{grid-column:1/-1;font-size:9px;line-height:1.6;color:#82939a}
 @media(max-width:380px){.price-estimate strong{font-size:17px}}
+
+
+/* Pilihan harga dan tipe laporan */
+.price-tier-list{display:grid;gap:10px;border-top:1px solid #edf1f2;margin-top:auto;padding-top:15px}.price-tier{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;align-items:center}.price-tier strong{grid-column:1/-1;font:800 12px Manrope,sans-serif;color:#17334a}.price-tier span{font-size:10px;color:#647b88}.conditional-field[hidden],.field-note[hidden]{display:none}.field-note{font-size:10px;line-height:1.6;color:#66818a;background:#f3f8f7;border-radius:6px;padding:9px 11px;margin:-4px 0 14px}
