@@ -26,7 +26,7 @@ document.getElementById("orderButton").addEventListener("click", () => {
   const name = document.getElementById("customerName").value.trim();
   const message = `Halo CEK NASKAH, saya ingin bertanya/memesan layanan.%0A%0ALayanan: ${encodeURIComponent(service)}%0AKecepatan: ${encodeURIComponent(speed)}%0ANama: ${encodeURIComponent(name || "-")}%0A%0AMohon informasi ketentuan dokumen, estimasi waktu, dan proses pemesanan.`;
   if (!WHATSAPP_NUMBER) {
-    alert("Website masih dalam tahap persiapan. Nomor WhatsApp bisnis perlu dimasukkan pada file script.js sebelum tombol pemesanan diaktifkan.");
+    alert("CEK NASKAH masih dalam tahap pengembangan dan belum menerima dokumen atau pembayaran. Silakan kunjungi kembali setelah sistem pemesanan resmi dibuka.");
     return;
   }
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank", "noopener");
