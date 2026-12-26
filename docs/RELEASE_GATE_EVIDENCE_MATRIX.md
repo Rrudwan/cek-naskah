@@ -71,6 +71,12 @@ A design-only report presentation and web/PDF parity acceptance specification wa
 
 This is documentation evidence only. It does not promote G07, G09, G10, G11, or G14 to VERIFIED. No report renderer, PDF generator, customer route, upload, payment, or production feature was implemented.
 
+## Real-document evaluation follow-up
+
+The engine repository now contains `docs/REAL_DOCUMENT_CORPUS_AND_PAIRED_EVALUATION_PROTOCOL.md` (commit `21287934d4a31b937f5a0eb9afbcf58a280cfcb5`). It defines rights and privacy controls, source-family split rules, annotation methodology, paired Turnitin conditions, score and passage/source agreement metrics, pipeline reliability reporting, and pre-registered release gates.
+
+This is protocol documentation only. No corpus has been collected, no private/student/customer files have been used, no Turnitin comparison has been run, and no accuracy threshold or equivalence claim has been established. G07 and G08 remain BLOCKED.
+
 ## Explicit non-goals
 
 This matrix does not authorize:
