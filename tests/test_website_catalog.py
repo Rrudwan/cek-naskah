@@ -99,6 +99,16 @@ class WebsiteCatalogTests(unittest.TestCase):
         self.assertIn("Rincian keluaran setiap layanan masih dalam tahap validasi.", HTML)
         self.assertNotIn("laporan yang jelas, lengkap, dan mudah dipahami", HTML)
 
+    def test_service_feature_lists_are_explicitly_planned_not_live(self):
+        self.assertEqual(HTML.count("Rencana keluaran — belum menjadi fitur aktif."), 3)
+        self.assertNotIn("PALING LENGKAP", HTML)
+        self.assertIn("2 PEMERIKSAAN", HTML)
+
+    def test_similarity_corpus_scope_and_no_match_limit_are_explained(self):
+        self.assertIn("Dari mana sumber pembanding similarity berasal?", HTML)
+        self.assertIn("Cakupan sumber tidak selalu mencakup seluruh web", HTML)
+        self.assertIn("bukan jaminan bahwa naskah sepenuhnya orisinal", HTML)
+
 
 if __name__ == "__main__":
     unittest.main()
