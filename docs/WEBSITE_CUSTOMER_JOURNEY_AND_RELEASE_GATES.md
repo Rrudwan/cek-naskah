@@ -63,3 +63,37 @@ Do not enable the order button or customer-facing routes until all of the follow
 ## Current implementation boundary
 
 The website repository currently contains a static landing page and price estimator. It does not provide an active backend, checkout, QRIS verification, upload intake, processing queue, report endpoint, or PDF delivery. Buttons remain disabled intentionally. This specification is not permission to activate those features or deploy the site.
+
+## Result-page interpretation contract
+
+The result page must help a student or lecturer understand the evidence without turning a similarity percentage into an accusation.
+
+### Similarity result
+
+- Label the value **Similarity**, not "plagiarism percentage".
+- Explain that the percentage represents matching text detected against the sources available to CEK NASKAH under the selected report settings.
+- Show matched passages in context, with stable source references and the corresponding source details that are actually available.
+- Distinguish matched text from excluded content and show when references, quotations, tables, or other segment types were excluded by the selected policy.
+- Show the analysis settings/policy version and document extraction status so a reader can understand what was included.
+- If extraction is partial, visibly label the report as partial and explain that unreadable or unsupported content was not assessed.
+- If no matches are found, say that no matching passages were identified in the searched corpus; do not claim the document is original or plagiarism-free.
+- Do not imply that CEK NASKAH searches Turnitin's private corpus or every publication, repository, website, or student submission.
+- A similarity result is an evidence-finding aid. Academic judgment requires reviewing context, citation, quotation, common phrases, and institutional rules.
+
+### AI Writing indicator
+
+- Present AI Writing as a separate analysis from Similarity, never combine both into one unexplained score.
+- Explain that an AI-writing indicator is probabilistic and may produce false positives and false negatives.
+- Never label a student as dishonest or state that a document was certainly written by AI based only on this indicator.
+- Show the model/engine version and analysis limitations when those details are available and approved for disclosure.
+- Do not produce or display an AI Writing result when the relevant detector has not passed its own validation gate.
+
+### Report integrity and download
+
+- The web result and PDF must carry the same immutable report version, analysis settings, and finalized timestamp.
+- Include a report identifier and version that support customer support and audit without exposing internal database IDs or secrets.
+- Clearly distinguish a completed report from a partial, failed, or superseded processing attempt.
+- Never silently replace a finalized report. A re-analysis must create a new version with a clear relationship to the prior version.
+- Do not show unsupported confidence labels, accuracy percentages, or claims of equivalence to another service.
+
+These are display and interpretation requirements. They do not authorize a new scoring method, public result route, or production report endpoint.
