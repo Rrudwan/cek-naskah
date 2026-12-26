@@ -64,6 +64,22 @@ class WebsiteCatalogTests(unittest.TestCase):
         self.assertIn("Layanan sedang<br>disiapkan.", HTML)
         self.assertIn("Pemesanan baru dibuka setelah", HTML)
 
+    def test_process_section_is_identified_as_planned(self):
+        self.assertIn("<h2>Rencana empat langkah.</h2>", HTML)
+        self.assertIn("Pemesanan dan pengiriman dokumen belum dibuka.", HTML)
+
+    def test_navigation_cta_does_not_suggest_live_checkout(self):
+        self.assertIn('class="nav-cta" href="#pesan">Lihat Estimasi', HTML)
+        self.assertNotIn('class="nav-cta" href="#pesan">Pesan Pemeriksaan', HTML)
+
+    def test_price_calculator_updates_conditional_fields_and_estimate(self):
+        self.assertIn('similarityTypeField.hidden = !usesSimilarityType;', SCRIPT)
+        self.assertIn('combinationNote.hidden = service !== "Paket Kombinasi";', SCRIPT)
+        self.assertIn('serviceSelect.addEventListener("change", updatePriceEstimate);', SCRIPT)
+        self.assertIn('speedSelect.addEventListener("change", updatePriceEstimate);', SCRIPT)
+        self.assertIn('similarityTypeSelect.addEventListener("change", updatePriceEstimate);', SCRIPT)
+        self.assertIn('estimatedPrice.textContent = new Intl.NumberFormat("id-ID"', SCRIPT)
+
     def test_combination_copy_describes_two_distinct_checks(self):
         self.assertIn("pemeriksaan similarity dan AI Writing", HTML)
         self.assertIn("Paket kombinasi memeriksa satu naskah yang sama", HTML)
