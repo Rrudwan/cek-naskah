@@ -84,6 +84,21 @@ class WebsiteCatalogTests(unittest.TestCase):
         self.assertIn("pemeriksaan similarity dan AI Writing", HTML)
         self.assertIn("Paket kombinasi memeriksa satu naskah yang sama", HTML)
 
+    def test_turnitin_comparison_is_transparent_and_makes_no_equivalence_claim(self):
+        self.assertIn("Apakah hasil CEK NASKAH akan sama dengan Turnitin?", HTML)
+        self.assertIn("Kami tidak menjanjikan skor atau daftar sumber yang sama.", HTML)
+        self.assertIn("dokumen yang sama pada kedua sistem", HTML)
+
+    def test_retention_and_deletion_policy_are_not_invented(self):
+        self.assertIn("Berapa lama dokumen disimpan dan bagaimana cara menghapusnya?", HTML)
+        self.assertIn("Masa penyimpanan dan prosedur penghapusan belum ditetapkan", HTML)
+        self.assertIn("Jangan unggah dokumen selama layanan belum resmi dibuka.", HTML)
+
+    def test_hero_and_service_scope_do_not_overpromise_validated_results(self):
+        self.assertIn("dirancang untuk membantu meninjau kemiripan teks", HTML)
+        self.assertIn("Rincian keluaran setiap layanan masih dalam tahap validasi.", HTML)
+        self.assertNotIn("laporan yang jelas, lengkap, dan mudah dipahami", HTML)
+
 
 if __name__ == "__main__":
     unittest.main()
