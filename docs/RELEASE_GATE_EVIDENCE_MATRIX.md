@@ -75,3 +75,9 @@ This matrix does not authorize:
 - making Turnitin equivalence or AI-authorship accuracy claims.
 
 Reassess this matrix when new implementation evidence is available.
+
+## Integration contract follow-up
+
+A design-only engine–website integration contract was added at `docs/ENGINE_WEBSITE_INTEGRATION_CONTRACT.md` (commit `efa7f2deb2b97ed71d80bbf0496740a414574f2a`). It specifies the isolated worker boundary, versioned job/result envelopes, document-digest binding, idempotency and failure states, provenance validation, immutable report snapshots, web/PDF parity, privacy-safe observability, and acceptance tests.
+
+This is documentation evidence only. It does **not** promote G05, G06, G07, G08, G10, G11, or G14 to VERIFIED, and it does not change the NOT READY FOR CUSTOMER LAUNCH decision. No runtime integration or customer-facing capability was enabled.
