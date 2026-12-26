@@ -51,7 +51,7 @@ class WebsiteCatalogTests(unittest.TestCase):
     def test_navigation_controls_have_accessible_semantics(self):
         toggle = re.search(r'<button[^>]*id="menuToggle"[^>]*>', HTML)
         self.assertIsNotNone(toggle)
-        self.assertRegex(toggle.group(0), r'\\btype="button"')
+        self.assertRegex(toggle.group(0), r'\btype="button"')
         self.assertRegex(toggle.group(0), r'aria-controls="mainNav"')
         self.assertIn('<nav id="mainNav" aria-label="Navigasi utama">', HTML)
 
