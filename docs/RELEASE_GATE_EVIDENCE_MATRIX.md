@@ -65,6 +65,12 @@ Do not put customer document contents, raw capability tokens, payment secrets, s
 
 A later gate cannot compensate for a failed earlier gate. In particular, a successful engine unit-test suite does not establish payment security, upload safety, customer-data isolation, deletion correctness, or production readiness.
 
+## Report presentation follow-up
+
+A design-only report presentation and web/PDF parity acceptance specification was added at `docs/REPORT_PRESENTATION_AND_PARITY_ACCEPTANCE.md` (commit `aa9c81cbe562ef28c9b97a144fcfe55fdea5d8cd`). It defines customer-facing report sections, complete/partial/failed states, similarity provenance, extraction transparency, AI Writing safeguards, immutable web/PDF parity, privacy-safe rendering, and 14 acceptance tests.
+
+This is documentation evidence only. It does not promote G07, G09, G10, G11, or G14 to VERIFIED. No report renderer, PDF generator, customer route, upload, payment, or production feature was implemented.
+
 ## Explicit non-goals
 
 This matrix does not authorize:
