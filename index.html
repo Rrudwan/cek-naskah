@@ -12,13 +12,14 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="#beranda" aria-label="CEK NASKAH beranda">
         <span class="brand-mark"><span></span><span></span><span></span></span>
         <span>CEK<span class="brand-light"> NASKAH</span></span>
       </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-controls="mainNav" aria-expanded="false">☰</button>
       <nav id="mainNav">
         <a href="#layanan">Layanan</a>
         <a href="#cara-kerja">Cara Kerja</a>
@@ -28,7 +29,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="konten-utama" tabindex="-1">
     <section class="hero" id="beranda">
       <div class="hero-glow"></div>
       <div class="container hero-grid">
@@ -179,8 +180,8 @@
           <div class="price-estimate" aria-live="polite"><span>Estimasi harga</span><strong id="estimatedPrice">Rp7.000</strong><small id="priceExplanation">Harga perkenalan; batas kata dan ketentuan final akan diumumkan sebelum pemesanan dibuka.</small></div>
           <label for="customerName">Nama (opsional)</label>
           <input id="customerName" type="text" placeholder="Nama kamu">
-          <button class="button button-primary order-button" id="orderButton">Lanjutkan pemesanan <span>→</span></button>
-          <small id="orderHint">Saat ini CEK NASKAH belum menerima dokumen atau pembayaran. Informasi pemesanan akan tersedia setelah sistem siap.</small>
+          <button class="button button-primary order-button" id="orderButton" type="button" disabled aria-disabled="true">Pemesanan belum dibuka</button>
+          <small id="orderHint">Pemesanan, unggah dokumen, dan pembayaran belum tersedia. Tombol akan diaktifkan setelah seluruh sistem siap.</small>
         </div>
       </div>
     </section>
