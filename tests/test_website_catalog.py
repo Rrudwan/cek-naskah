@@ -38,6 +38,9 @@ class WebsiteCatalogTests(unittest.TestCase):
             with self.subTest(price=price):
                 self.assertIn(price, HTML)
 
+    def test_static_estimate_matches_default_selection(self):
+        self.assertIn('<strong id="estimatedPrice">Rp5.000</strong>', HTML)
+
     def test_ordering_remains_disabled_until_release_gates_pass(self):
         button = re.search(r'<button[^>]*id="orderButton"[^>]*>', HTML)
         self.assertIsNotNone(button)
