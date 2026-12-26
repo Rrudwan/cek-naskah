@@ -109,6 +109,11 @@ class WebsiteCatalogTests(unittest.TestCase):
         self.assertIn("Cakupan sumber tidak selalu mencakup seluruh web", HTML)
         self.assertIn("bukan jaminan bahwa naskah sepenuhnya orisinal", HTML)
 
+    def test_downloaded_pdf_copy_limit_is_disclosed(self):
+        self.assertIn("Apakah PDF yang sudah diunduh bisa dicabut?", HTML)
+        self.assertIn("file PDF yang sudah diunduh merupakan salinan", HTML)
+        self.assertIn("tidak dapat ditarik kembali oleh website", HTML)
+
 
 if __name__ == "__main__":
     unittest.main()
