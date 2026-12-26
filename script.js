@@ -39,7 +39,7 @@ const estimatedPrice = document.getElementById("estimatedPrice");
 const priceExplanation = document.getElementById("priceExplanation");
 
 const prices = {
-  "Cek Plagiarisme": {
+  "Cek Similarity": {
     Classic: { Regular: 5000, Express: 8000 },
     Enhanced: { Regular: 7000, Express: 10000 }
   },
