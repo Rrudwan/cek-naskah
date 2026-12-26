@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="Pratinjau dashboard pelanggan CEK NASKAH. Fitur akun dan pemeriksaan belum diaktifkan.">
+  <title>Dashboard Pelanggan — CEK NASKAH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f4f7f8;color:#17334a;font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}.topbar{background:#102a43;color:#fff}.topbar-inner{width:min(1120px,calc(100% - 40px));min-height:72px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font:800 17px Manrope,sans-serif;letter-spacing:-.5px}.brand span{color:#9fb8c6;font-weight:500}.back{font-size:12px;color:#d5e2e8}.wrap{width:min(1120px,calc(100% - 40px));margin:42px auto 70px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:1.7px;color:#668493}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:25px}.heading h1{font:800 clamp(30px,4vw,42px)/1.12 Manrope,sans-serif;letter-spacing:-1.5px;margin:10px 0}.heading p{max-width:430px;color:#718590;font-size:13px;line-height:1.7;margin:0 0 4px}.preview{display:flex;align-items:flex-start;gap:12px;padding:16px 18px;border:1px solid #e8d8ae;background:#fffaf0;border-radius:9px;color:#715a25;margin-bottom:24px}.preview strong{display:block;font-size:12px;margin-bottom:5px}.preview p{font-size:11px;line-height:1.65;color:#7c6c4a;margin:0}.grid{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}.panel{background:#fff;border:1px solid #e5ecef;border-radius:11px;padding:23px;box-shadow:0 8px 24px #18384a08}.panel h2{font:700 17px Manrope,sans-serif;letter-spacing:-.4px;margin:0 0 6px}.muted{font-size:11px;line-height:1.7;color:#82929b;margin:0}.empty{margin-top:20px;padding:28px 18px;border:1px dashed #d9e3e6;border-radius:8px;text-align:center}.empty-icon{width:44px;height:44px;display:grid;place-items:center;margin:0 auto 12px;border-radius:12px;background:#edf6f4;color:#278b80;font-size:21px}.empty strong{display:block;font-size:13px;margin-bottom:6px}.empty p{max-width:360px;margin:auto;color:#82929b;font-size:11px;line-height:1.7}.status-list{display:grid;gap:0;margin-top:16px}.status-row{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid #edf1f2;font-size:11px}.status-row span:first-child{color:#70838e}.status-row strong{font-size:10px;color:#536c79;text-align:right}.pill{display:inline-block;padding:5px 8px;border-radius:99px;background:#f1f4f5;color:#71828b;font-size:9px;font-weight:700}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.button{display:inline-flex;justify-content:center;align-items:center;padding:11px 15px;border-radius:6px;background:#eaf5f3;color:#217d74;font-size:11px;font-weight:700}.button.secondary{background:#f1f4f5;color:#5d717d}.notice{margin-top:18px;font-size:10px;color:#8a989f;line-height:1.7}.footer{border-top:1px solid #e4ebed;padding:20px 0;color:#8a989f;font-size:10px}.footer-inner{width:min(1120px,calc(100% - 40px));margin:auto;display:flex;justify-content:space-between;gap:15px}@media(max-width:720px){.wrap{margin-top:30px}.heading{display:block}.heading p{margin-top:10px}.grid{grid-template-columns:1fr}.panel{padding:19px}}@media(max-width:420px){.topbar-inner,.wrap,.footer-inner{width:calc(100% - 30px)}.topbar-inner{min-height:64px}.back{font-size:10px}.footer-inner{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">CEK<span> NASKAH</span></a><a class="back" href="index.html">← Kembali ke halaman utama</a></div></header>
+  <main class="wrap">
+    <div class="heading">
+      <div><div class="eyebrow">AREA PELANGGAN</div><h1>Dashboard pemeriksaan</h1></div>
+      <p>Ruang untuk melihat pesanan dan laporan pemeriksaan. Tampilan ini masih berupa pratinjau dan belum terhubung ke akun pelanggan.</p>
+    </div>
+    <section class="preview" role="status" aria-live="polite">
+      <div aria-hidden="true">ⓘ</div>
+      <div><strong>Pratinjau saja · Akun belum diaktifkan</strong><p>Belum ada proses masuk, data pesanan, unggah dokumen, pembayaran, atau laporan yang berjalan di halaman ini. Data contoh tidak ditampilkan agar tidak disalahartikan sebagai transaksi nyata.</p></div>
+    </section>
+    <div class="grid">
+      <section class="panel" aria-labelledby="orders-title">
+        <h2 id="orders-title">Riwayat pesanan</h2>
+        <p class="muted">Daftar pesanan akan muncul setelah akun dan API pesanan tersedia.</p>
+        <div class="empty">
+          <div class="empty-icon" aria-hidden="true">▤</div>
+          <strong>Belum ada pesanan</strong>
+          <p>Riwayat Regular maupun Express akan ditampilkan di sini setelah layanan resmi dibuka dan pesanan tercatat di server.</p>
+        </div>
+      </section>
+      <aside class="panel" aria-labelledby="account-title">
+        <h2 id="account-title">Status akun</h2>
+        <p class="muted">Informasi akun dan keamanan pelanggan.</p>
+        <div class="status-list">
+          <div class="status-row"><span>Status akun</span><strong><span class="pill">Belum terhubung</span></strong></div>
+          <div class="status-row"><span>Riwayat pesanan</span><strong>Belum tersedia</strong></div>
+          <div class="status-row"><span>Pusat laporan</span><strong>Belum tersedia</strong></div>
+          <div class="status-row"><span>Pembayaran</span><strong>Belum diaktifkan</strong></div>
+        </div>
+        <div class="actions"><a class="button" href="index.html#layanan">Lihat katalog layanan</a><a class="button secondary" href="index.html#tentang">Panduan hasil</a></div>
+        <p class="notice">Jangan mengirim dokumen atau informasi pembayaran melalui halaman pratinjau ini. Kanal resmi akan diumumkan setelah keamanan dan integrasi diuji.</p>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>© CEK NASKAH</span><span>Pratinjau antarmuka — bukan layanan aktif.</span></div></footer>
+</body>
+</html>
