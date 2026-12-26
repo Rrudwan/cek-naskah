@@ -30,13 +30,14 @@ class WebsiteCatalogTests(unittest.TestCase):
         expected = (
             "Regular Rp5.000", "Express Rp8.000",
             "Regular Rp7.000", "Express Rp10.000",
-            "Regular Rp10.000", "Express Rp15.000",
             "Regular Rp12.000", "Express Rp17.000",
             "Regular Rp14.000", "Express Rp20.000",
         )
         for price in expected:
             with self.subTest(price=price):
                 self.assertIn(price, HTML)
+        self.assertIn('<span>Regular</span><strong>Rp10.000</strong>', HTML)
+        self.assertIn('<span>Express</span><strong>Rp15.000</strong>', HTML)
 
     def test_static_estimate_matches_default_selection(self):
         self.assertIn('<strong id="estimatedPrice">Rp5.000</strong>', HTML)
