@@ -18,3 +18,9 @@
 
 /* Aksesibilitas dan navigasi keyboard */
 .skip-link{position:absolute;left:12px;top:-60px;z-index:20;padding:11px 15px;border-radius:6px;background:#fff;color:#102a43;font-size:12px;font-weight:700;box-shadow:0 4px 18px #0002}.skip-link:focus{top:12px}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #39a99b;outline-offset:3px}.order-button:disabled{opacity:.72;cursor:not-allowed;transform:none;box-shadow:none}.order-button:disabled:hover{transform:none}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Kejelasan contoh dan aksesibilitas navigasi */
+.report-disclaimer{margin:10px 0 0;padding-top:9px;border-top:1px solid #edf1f3;color:#8a9ba5;font-size:9px;line-height:1.6}
+.menu-toggle{cursor:pointer;border-radius:6px;padding:7px 9px}
+.menu-toggle:focus-visible{outline:3px solid #7dd3c7;outline-offset:3px}
+@media(max-width:680px){nav[aria-label="Navigasi utama"]{box-shadow:0 14px 22px #06172530}nav[aria-label="Navigasi utama"] a{padding:5px 0}.nav-cta{padding:12px 17px!important}}
