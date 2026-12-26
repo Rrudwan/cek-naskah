@@ -6,10 +6,21 @@ const mainNav = document.getElementById("mainNav");
 menuToggle.addEventListener("click", () => {
   const open = mainNav.classList.toggle("open");
   menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && mainNav.classList.contains("open")) {
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Buka menu");
+    menuToggle.focus();
+  }
 });
 mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
   mainNav.classList.remove("open");
   menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "Buka menu");
 }));
 
 document.querySelectorAll(".choose-service").forEach(link => {
@@ -72,6 +83,3 @@ updatePriceEstimate();
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-document.getElementById("orderButton").addEventListener("click", () => {
-  alert("CEK NASKAH masih dalam tahap pengembangan dan belum menerima dokumen atau pembayaran. Estimasi harga ini masih bersifat sementara.");
-});
