@@ -35,7 +35,7 @@ const prices = {
   "Cek AI Writing": { Regular: 10000, Express: 15000 },
   "Paket Kombinasi": {
     Classic: { Regular: 12000, Express: 17000 },
-    Enhanced: { Regular: 14000, Express: 19000 }
+    Enhanced: { Regular: 14000, Express: 20000 }
   }
 };
 
