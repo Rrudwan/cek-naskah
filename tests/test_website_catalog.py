@@ -48,6 +48,22 @@ class WebsiteCatalogTests(unittest.TestCase):
         self.assertRegex(button.group(0), r"\bdisabled\b")
         self.assertIn("Pemesanan, unggah dokumen, dan pembayaran belum tersedia", HTML)
 
+    def test_navigation_controls_have_accessible_semantics(self):
+        toggle = re.search(r'<button[^>]*id="menuToggle"[^>]*>', HTML)
+        self.assertIsNotNone(toggle)
+        self.assertRegex(toggle.group(0), r'\\btype="button"')
+        self.assertRegex(toggle.group(0), r'aria-controls="mainNav"')
+        self.assertIn('<nav id="mainNav" aria-label="Navigasi utama">', HTML)
+
+    def test_report_mockup_is_explicitly_disclaimed(self):
+        self.assertIn("bukan hasil pemeriksaan nyata", HTML)
+        self.assertIn("bukan hasil mesin atau klaim akurasi", HTML)
+
+    def test_cta_does_not_imply_live_ordering(self):
+        self.assertIn("PERSIAPAN LAYANAN", HTML)
+        self.assertIn("Layanan sedang<br>disiapkan.", HTML)
+        self.assertIn("Pemesanan baru dibuka setelah", HTML)
+
     def test_combination_copy_describes_two_distinct_checks(self):
         self.assertIn("pemeriksaan similarity dan AI Writing", HTML)
         self.assertIn("Paket kombinasi memeriksa satu naskah yang sama", HTML)
