@@ -159,7 +159,9 @@
           <details><summary>Apakah skor kemiripan berarti plagiarisme?</summary><p>Tidak. Skor kemiripan menunjukkan bagian teks yang cocok dengan sumber tertentu. Penilaian plagiarisme memerlukan konteks, pemeriksaan kutipan, dan pertimbangan manusia.</p></details>
           <details><summary>Apakah detektor AI bisa memastikan tulisan dibuat AI?</summary><p>Tidak. Hasil detektor AI bersifat indikatif, dapat menghasilkan positif atau negatif keliru, dan tidak membuktikan kepengarangan.</p></details>
           <details><summary>Format dokumen apa yang dapat dikirim?</summary><p>Format yang didukung dan batas jumlah kata akan diinformasikan saat pemesanan setelah sistem pemeriksaan ditetapkan.</p></details>
-          <details><summary>Apakah dokumen saya aman?</summary><p>Dokumen hanya akan diproses setelah ketentuan privasi, penyimpanan, akses, dan penghapusan dokumen dijelaskan kepada pelanggan.</p></details>
+          <details><summary>Apakah harus membuat akun atau menerima OTP?</summary><p>Tidak. Rancangan layanan CEK NASKAH memungkinkan pelanggan memesan dan membuka hasil melalui tautan privat tanpa membuat akun atau memasukkan OTP. Email dan WhatsApp hanya digunakan jika pelanggan memilih notifikasi.</p></details>
+          <details><summary>Apakah hasil pemeriksaan bisa diunduh?</summary><p>Rancangan layanan menyediakan tampilan hasil dan unduhan laporan PDF setelah pemeriksaan selesai. Fitur ini baru akan dibuka setelah proses penyimpanan, keamanan, dan pengujian laporan dinyatakan siap.</p></details>
+          <details><summary>Bagaimana dokumen dan hasil saya dikelola?</summary><p>Dokumen hanya akan diterima setelah kebijakan privasi, masa penyimpanan, penghapusan, dan pengamanan akses diumumkan dengan jelas. Tautan hasil dirancang bersifat privat dan dapat dicabut oleh pemilik akses.</p></details>
         </div>
       </div>
     </section>
@@ -177,11 +179,9 @@
           <p id="combinationNote" class="field-note" hidden>Paket kombinasi memeriksa satu naskah yang sama menggunakan pemeriksaan similarity dan AI Writing.</p>
           <label for="speedSelect">Kecepatan layanan</label>
           <select id="speedSelect"><option value="Regular">Regular</option><option value="Express">Express</option></select>
-          <div class="price-estimate" aria-live="polite"><span>Estimasi harga</span><strong id="estimatedPrice">Rp7.000</strong><small id="priceExplanation">Harga perkenalan; batas kata dan ketentuan final akan diumumkan sebelum pemesanan dibuka.</small></div>
-          <label for="customerName">Nama (opsional)</label>
-          <input id="customerName" type="text" placeholder="Nama kamu">
-          <button class="button button-primary order-button" id="orderButton" type="button" disabled aria-disabled="true">Pemesanan belum dibuka</button>
-          <small id="orderHint">Pemesanan, unggah dokumen, dan pembayaran belum tersedia. Tombol akan diaktifkan setelah seluruh sistem siap.</small>
+          <div class="price-estimate" aria-live="polite" aria-atomic="true"><span>Estimasi harga</span><strong id="estimatedPrice">Rp7.000</strong><small id="priceExplanation">Harga perkenalan; batas kata dan ketentuan final akan diumumkan sebelum pemesanan dibuka.</small></div>
+          <button class="button button-primary order-button" id="orderButton" type="button" disabled aria-disabled="true" aria-describedby="orderHint">Pemesanan belum dibuka</button>
+          <small id="orderHint">Pemesanan, unggah dokumen, dan pembayaran belum tersedia. Saat layanan dibuka, pelanggan dapat mengakses hasil melalui tautan privat tanpa akun atau OTP. Email dan WhatsApp hanya untuk notifikasi opsional.</small>
         </div>
       </div>
     </section>
