@@ -1,0 +1,53 @@
+"""Static consistency checks for the CEK NASKAH website prototype."""
+from pathlib import Path
+import re
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+HTML = (ROOT / "index.html").read_text(encoding="utf-8")
+SCRIPT = (ROOT / "script.js").read_text(encoding="utf-8")
+
+
+class WebsiteCatalogTests(unittest.TestCase):
+    def test_service_names_are_consistent(self):
+        for label in ("Cek Similarity", "Cek AI Writing", "Paket Kombinasi"):
+            with self.subTest(label=label):
+                self.assertIn(label, HTML)
+                self.assertIn(f'"{label}"', SCRIPT)
+        self.assertNotIn("Cek Plagiarisme", HTML)
+        self.assertNotIn("Cek plagiarisme", HTML)
+
+    def test_price_matrix_matches_approved_draft(self):
+        block = re.search(r"const prices = \{(.*?)\n\};", SCRIPT, re.S)
+        self.assertIsNotNone(block, "price catalog object not found")
+        numbers = [int(value) for value in re.findall(r"\b\d{4,6}\b", block.group(1))]
+        self.assertEqual(
+            numbers,
+            [5000, 8000, 7000, 10000, 10000, 15000, 12000, 17000, 14000, 20000],
+        )
+
+    def test_all_price_cards_show_the_same_draft_prices(self):
+        expected = (
+            "Regular Rp5.000", "Express Rp8.000",
+            "Regular Rp7.000", "Express Rp10.000",
+            "Regular Rp10.000", "Express Rp15.000",
+            "Regular Rp12.000", "Express Rp17.000",
+            "Regular Rp14.000", "Express Rp20.000",
+        )
+        for price in expected:
+            with self.subTest(price=price):
+                self.assertIn(price, HTML)
+
+    def test_ordering_remains_disabled_until_release_gates_pass(self):
+        button = re.search(r'<button[^>]*id="orderButton"[^>]*>', HTML)
+        self.assertIsNotNone(button)
+        self.assertRegex(button.group(0), r"\bdisabled\b")
+        self.assertIn("Pemesanan, unggah dokumen, dan pembayaran belum tersedia", HTML)
+
+    def test_combination_copy_describes_two_distinct_checks(self):
+        self.assertIn("pemeriksaan similarity dan AI Writing", HTML)
+        self.assertIn("Paket kombinasi memeriksa satu naskah yang sama", HTML)
+
+
+if __name__ == "__main__":
+    unittest.main()
